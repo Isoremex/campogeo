@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portwest — Safety & Workwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #F05A1A;
+  --orange-dark: #d44a0e;
+  --dark: #0f0f0f;
+  --mid: #1e1e1e;
+  --light-bg: #f5f3f0;
+  --text: #1a1a1a;
+  --muted: #888;
+  --border: #e0dbd5;
+  --white: #ffffff;
+  --success: #22c55e;
+  --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--light-bg); color: var(--text); overflow-x: hidden; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+  background: var(--dark); color: white; padding: 16px 24px;
+  border-radius: 10px; font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border-left: 3px solid var(--orange);
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 18px; }
+
+/* ===== PAGE SYSTEM ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== TOP BAR ===== */
+.topbar {
+  background: var(--dark); color: #aaa;
+  font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 40px;
+}
+.topbar a { color: #aaa; text-decoration: none; cursor: pointer; }
+.topbar a:hover { color: var(--orange); }
+.topbar-right { display: flex; gap: 24px; }
+
+/* ===== HEADER ===== */
+header {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 40px;
+  display: flex; align-items: center; gap: 32px; height: 72px;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 32px;
+  letter-spacing: 0.08em; color: var(--dark); text-decoration: none;
+  cursor: pointer; flex-shrink: 0;
+}
+.logo span { color: var(--orange); }
+nav { flex: 1; }
+nav ul { list-style: none; display: flex; gap: 2px; }
+nav ul li { position: relative; }
+nav ul li > a, nav ul li > span {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text); text-decoration: none;
+  padding: 8px 12px; border-radius: 4px; cursor: pointer;
+  transition: all 0.2s; display: block; white-space: nowrap;
+}
+nav ul li:hover > a, nav ul li:hover > span { color: var(--orange); background: #fff5f0; }
+.dropdown {
+  display: none; position: absolute; top: calc(100% + 12px); left: 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+  padding: 28px; min-width: 700px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  z-index: 200; animation: dropIn 0.2s ease;
+  display: none; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+nav ul li:hover .dropdown { display: grid; }
+@keyframes dropIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.dropdown-section h4 {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 12px;
+  font-family: 'DM Mono', monospace; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.dropdown-section a {
+  display: block; font-size: 13px; color: #555; text-decoration: none;
+  padding: 5px 0; transition: all 0.15s; cursor: pointer;
+}
+.dropdown-section a:hover { color: var(--orange); padding-left: 6px; }
+.header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.cart-btn {
+  position: relative; background: none; border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px; cursor: pointer;
+  font-size: 18px; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.cart-btn:hover { border-color: var(--orange); background: #fff5f0; }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--orange); color: white; border-radius: 50%;
+  width: 18px; height: 18px; font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+}
+.btn-login {
+  font-size: 13px; font-weight: 600; color: var(--white);
+  background: var(--orange); border: none; border-radius: 6px;
+  padding: 10px 22px; cursor: pointer; text-decoration: none;
+  transition: all 0.2s; letter-spacing: 0.04em;
+}
+.btn-login:hover { background: var(--orange-dark); transform: translateY(-1px); }
+.search-btn {
+  background: none; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; font-size: 16px; transition: all 0.2s;
+}
+.search-btn:hover { border-color: var(--orange); }
+
+/* ===== SEARCH BAR ===== */
+.search-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  z-index: 300; backdrop-filter: blur(4px); align-items: flex-start; justify-content: center;
+  padding-top: 120px;
+}
+.search-overlay.open { display: flex; }
+.search-box {
+  background: white; border-radius: 16px; padding: 24px;
+  width: 100%; max-width: 640px; box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+.search-input-wrap { display: flex; gap: 12px; margin-bottom: 20px; }
+.search-input {
+  flex: 1; border: 2px solid var(--border); border-radius: 8px;
+  padding: 14px 18px; font-size: 16px; font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--orange); }
+.search-submit {
+  background: var(--orange); color: white; border: none; border-radius: 8px;
+  padding: 14px 24px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.search-suggestions h4 { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+.search-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.search-tag {
+  background: var(--light-bg); border: 1px solid var(--border); border-radius: 20px;
+  padding: 6px 14px; font-size: 13px; cursor: pointer; transition: all 0.2s;
+}
+.search-tag:hover { background: var(--orange); color: white; border-color: var(--orange); }
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--dark); position: relative; overflow: hidden;
+  min-height: 580px; display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, #F05A1A1a 0%, transparent 70%),
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px);
+}
+.hero-content {
+  max-width: 1400px; margin: 0 auto; padding: 80px 40px;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; margin-bottom: 20px; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 7vw, 92px); color: white; line-height: 0.95; letter-spacing: 0.03em; margin-bottom: 24px; }
+.hero-title span { color: var(--orange); }
+.hero-desc { font-size: 16px; color: #999; line-height: 1.7; max-width: 440px; margin-bottom: 36px; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--orange); color: white; padding: 14px 32px; border-radius: 6px;
+  font-weight: 600; font-size: 14px; text-decoration: none; letter-spacing: 0.04em;
+  transition: all 0.2s; display: inline-block; cursor: pointer; border: none;
+}
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,90,26,0.35); }
+.btn-secondary {
+  background: transparent; color: white; padding: 14px 32px; border-radius: 6px;
+  font-weight: 600; font-size: 14px; text-decoration: none; letter-spacing: 0.04em;
+  border: 1px solid rgba(255,255,255,0.25); transition: all 0.2s; display: inline-block; cursor: pointer;
+}
+.btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.06); }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.stat { background: rgba(255,255,255,0.03); padding: 30px 20px; text-align: center; transition: background 0.2s; }
+.stat:hover { background: rgba(240,90,26,0.1); }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--orange); line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+
+/* ===== VALUE PROPS ===== */
+.value-props { background: var(--orange); }
+.value-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.value-item { padding: 26px 36px; display: flex; align-items: center; gap: 16px; border-right: 1px solid rgba(255,255,255,0.2); }
+.value-item:last-child { border-right: none; }
+.value-icon { font-size: 26px; }
+.value-title { font-weight: 700; font-size: 13px; color: white; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.value-sub { font-size: 12px; color: rgba(255,255,255,0.75); }
+
+/* ===== SECTIONS ===== */
+.section { max-width: 1400px; margin: 0 auto; padding: 80px 40px; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--dark); letter-spacing: 0.04em; line-height: 1; }
+.section-link { font-size: 12px; font-weight: 700; color: var(--orange); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--orange); padding-bottom: 2px; cursor: pointer; transition: opacity 0.2s; }
+.section-link:hover { opacity: 0.7; }
+
+/* ===== CAT GRID ===== */
+.cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cat-card {
+  background: var(--white); border-radius: 12px; overflow: hidden;
+  text-decoration: none; border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.25s;
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); border-color: var(--orange); }
+.cat-img-placeholder {
+  width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 48px; background: linear-gradient(135deg, #e8e4df 0%, #d4cfc9 100%); transition: background 0.3s;
+}
+.cat-card:hover .cat-img-placeholder { background: linear-gradient(135deg, #ffe5d9 0%, #ffd0ba 100%); }
+.cat-body { padding: 16px; }
+.cat-name { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dark); margin-bottom: 4px; }
+.cat-count { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+/* ===== BANNER GRID ===== */
+.banners { background: var(--dark); padding: 80px 0; }
+.banner-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+.banner-card {
+  border-radius: 14px; overflow: hidden; position: relative;
+  min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 32px; cursor: pointer; transition: transform 0.3s;
+}
+.banner-card:hover { transform: scale(1.015); }
+.banner-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%); z-index: 1; }
+.banner-bg { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+.banner-bg-1 { background: linear-gradient(135deg, #1a0000, #6b0e0e 60%, #c0392b); }
+.banner-bg-2 { background: linear-gradient(135deg, #1a1200, #6b4b00 60%, #d4820a); }
+.banner-bg-3 { background: linear-gradient(135deg, #001a08, #004d18 60%, #0a8a32); }
+.banner-content { position: relative; z-index: 2; }
+.banner-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; margin-bottom: 10px; }
+.banner-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: white; letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 16px; }
+.banner-cta { display: inline-block; background: var(--orange); color: white; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 20px; border-radius: 5px; cursor: pointer; transition: background 0.2s; }
+.banner-cta:hover { background: var(--orange-dark); }
+
+/* ===== RANGE CARDS ===== */
+.ranges-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.range-card { border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 3/4; cursor: pointer; transition: all 0.3s; }
+.range-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.2); }
+.range-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; transition: transform 0.4s; }
+.range-card:hover .range-bg { transform: scale(1.08); }
+.range-bg-1 { background: linear-gradient(160deg, #1a0a0a, #5a1010); }
+.range-bg-2 { background: linear-gradient(160deg, #0d1a0a, #1a4a1a); }
+.range-bg-3 { background: linear-gradient(160deg, #0a0a1a, #1a1a5a); }
+.range-bg-4 { background: linear-gradient(160deg, #1a1000, #5a3a00); }
+.range-bg-5 { background: linear-gradient(160deg, #001a1a, #00505a); }
+.range-bg-6 { background: linear-gradient(160deg, #10001a, #3a005a); }
+.range-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%); }
+.range-name { position: absolute; bottom: 20px; left: 18px; right: 18px; font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: white; letter-spacing: 0.06em; z-index: 2; }
+.range-name span { display: block; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--orange); letter-spacing: 0.15em; margin-bottom: 4px; font-weight: 400; }
+
+/* ===== PRODUCT PAGE ===== */
+.page-header {
+  background: var(--dark); padding: 48px 40px; position: relative; overflow: hidden;
+}
+.page-header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px); }
+.page-header-inner { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+.breadcrumb { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; font-family: 'DM Mono', monospace; font-size: 12px; }
+.breadcrumb a { color: #888; text-decoration: none; cursor: pointer; }
+.breadcrumb a:hover { color: var(--orange); }
+.breadcrumb span { color: #555; }
+.page-header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: white; letter-spacing: 0.04em; margin-bottom: 8px; }
+.page-header p { color: #888; font-size: 15px; }
+
+/* Filters */
+.products-layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; max-width: 1400px; margin: 0 auto; padding: 48px 40px; }
+.filters-sidebar {}
+.filter-group { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; border: 1px solid var(--border); }
+.filter-group h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.filter-group h4 span { font-size: 16px; color: var(--muted); }
+.filter-options { display: flex; flex-direction: column; gap: 10px; }
+.filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: #555; }
+.filter-option input[type=checkbox] { accent-color: var(--orange); width: 15px; height: 15px; cursor: pointer; }
+.filter-option:hover { color: var(--text); }
+.filter-count { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); background: var(--light-bg); padding: 2px 7px; border-radius: 10px; }
+.filter-clear { font-size: 12px; color: var(--orange); cursor: pointer; font-weight: 600; margin-top: 12px; display: inline-block; }
+.filter-clear:hover { text-decoration: underline; }
+.color-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.color-swatch {
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;
+  transition: all 0.2s; position: relative;
+}
+.color-swatch:hover, .color-swatch.active { border-color: var(--orange); transform: scale(1.15); }
+.price-range { display: flex; gap: 10px; align-items: center; }
+.price-input { width: 90px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; }
+.price-input:focus { border-color: var(--orange); }
+
+/* Products grid */
+.products-main {}
+.products-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.products-count { font-size: 14px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.sort-select { border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; cursor: pointer; background: white; }
+.sort-select:focus { border-color: var(--orange); }
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.product-card {
+  background: white; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.25s; position: relative;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: var(--orange); }
+.product-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 4px;
+}
+.badge-new { background: var(--orange); color: white; }
+.badge-sale { background: #ef4444; color: white; }
+.badge-fr { background: #1e3a5f; color: white; }
+.product-img {
+  width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+  font-size: 64px; background: linear-gradient(135deg, #e8e4df, #d4cfc9);
+  transition: transform 0.4s;
+}
+.product-card:hover .product-img { transform: scale(1.04); }
+.product-info { padding: 18px; }
+.product-code { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); margin-bottom: 6px; letter-spacing: 0.1em; }
+.product-name { font-weight: 700; font-size: 15px; margin-bottom: 8px; line-height: 1.3; }
+.product-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+.product-colors { display: flex; gap: 5px; margin-bottom: 14px; }
+.p-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.1); }
+.product-footer { display: flex; justify-content: space-between; align-items: center; }
+.product-price { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--dark); letter-spacing: 0.04em; }
+.product-price .old { font-size: 15px; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+.add-to-cart {
+  background: var(--orange); color: white; border: none; border-radius: 7px;
+  padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+  letter-spacing: 0.04em; transition: all 0.2s;
+}
+.add-to-cart:hover { background: var(--orange-dark); transform: scale(1.03); }
+
+/* ===== PRODUCT DETAIL ===== */
+.product-detail-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  max-width: 1400px; margin: 0 auto; padding: 60px 40px;
+}
+.product-gallery {}
+.main-img-wrap {
+  border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #e8e4df, #d0cbc4);
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 140px; margin-bottom: 16px; border: 1px solid var(--border);
+}
+.thumb-row { display: flex; gap: 10px; }
+.thumb {
+  width: 80px; height: 80px; border-radius: 8px; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+  cursor: pointer; background: linear-gradient(135deg, #e8e4df, #d0cbc4); transition: all 0.2s;
+}
+.thumb:hover, .thumb.active { border-color: var(--orange); }
+.product-detail-info {}
+.product-detail-code { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: 0.15em; margin-bottom: 12px; }
+.product-detail-name { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 0.04em; line-height: 1; margin-bottom: 16px; }
+.product-detail-price { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--orange); margin-bottom: 24px; }
+.product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.stars { color: #f59e0b; font-size: 16px; }
+.rating-text { font-size: 13px; color: var(--muted); }
+.product-detail-desc { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 28px; }
+.option-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.size-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.size-btn {
+  border: 1.5px solid var(--border); border-radius: 7px; padding: 8px 14px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: white;
+}
+.size-btn:hover, .size-btn.active { border-color: var(--orange); color: var(--orange); background: #fff5f0; }
+.size-btn.unavailable { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+.color-options { display: flex; gap: 10px; margin-bottom: 28px; }
+.color-option {
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; transition: all 0.2s; position: relative;
+}
+.color-option:hover, .color-option.active { border-color: var(--orange); transform: scale(1.15); box-shadow: 0 0 0 3px rgba(240,90,26,0.2); }
+.qty-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.qty-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.qty-control { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; }
+.qty-btn { background: none; border: none; padding: 10px 16px; cursor: pointer; font-size: 18px; transition: background 0.2s; }
+.qty-btn:hover { background: var(--light-bg); }
+.qty-val { padding: 10px 20px; font-weight: 600; font-size: 15px; font-family: 'DM Mono', monospace; border-left: 1px solid var(--border); border-right: 1px solid var(--border); min-width: 54px; text-align: center; }
+.detail-actions { display: flex; gap: 12px; margin-bottom: 28px; }
+.btn-cart-large {
+  flex: 1; background: var(--orange); color: white; border: none; border-radius: 10px;
+  padding: 16px 24px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.btn-cart-large:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,90,26,0.35); }
+.btn-wishlist {
+  border: 1.5px solid var(--border); background: white; border-radius: 10px;
+  padding: 16px 20px; font-size: 20px; cursor: pointer; transition: all 0.2s;
+}
+.btn-wishlist:hover { border-color: #ef4444; color: #ef4444; }
+.product-features { list-style: none; margin-bottom: 28px; }
+.product-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #555; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.feature-icon { color: var(--orange); font-size: 16px; }
+.cert-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.cert-badge { background: var(--light-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 600; color: #555; }
+
+/* ===== CART PAGE ===== */
+.cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; max-width: 1400px; margin: 0 auto; padding: 48px 40px; }
+.cart-items {}
+.cart-item { background: white; border-radius: 14px; padding: 24px; margin-bottom: 16px; display: grid; grid-template-columns: 80px 1fr auto; gap: 20px; align-items: center; border: 1px solid var(--border); transition: box-shadow 0.2s; }
+.cart-item:hover { box-shadow: var(--card-shadow); }
+.cart-item-img { width: 80px; height: 80px; border-radius: 10px; background: linear-gradient(135deg, #e8e4df, #d0cbc4); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.cart-item-info {}
+.cart-item-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.cart-item-code { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); margin-bottom: 6px; }
+.cart-item-meta { font-size: 13px; color: var(--muted); }
+.cart-item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.cart-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 26px; }
+.cart-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; }
+.cart-remove:hover { color: #ef4444; }
+.cart-qty-control { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.cart-qty-btn { background: none; border: none; padding: 6px 12px; cursor: pointer; font-size: 16px; }
+.cart-qty-btn:hover { background: var(--light-bg); }
+.cart-qty-val { padding: 6px 14px; font-size: 14px; font-weight: 600; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+.cart-summary { background: white; border-radius: 14px; padding: 28px; border: 1px solid var(--border); position: sticky; top: 100px; height: fit-content; }
+.cart-summary h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 24px; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.summary-row:last-of-type { border: none; }
+.summary-row.total { font-weight: 700; font-size: 16px; padding-top: 16px; border-top: 2px solid var(--dark); }
+.summary-row .price { font-family: 'DM Mono', monospace; }
+.promo-row { margin: 16px 0; }
+.promo-input-wrap { display: flex; gap: 8px; }
+.promo-input { flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; }
+.promo-input:focus { border-color: var(--orange); }
+.promo-apply { background: var(--dark); color: white; border: none; border-radius: 6px; padding: 10px 16px; font-size: 12px; font-weight: 700; cursor: pointer; letter-spacing: 0.06em; }
+.checkout-btn { width: 100%; background: var(--orange); color: white; border: none; border-radius: 10px; padding: 16px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; margin-top: 20px; transition: all 0.2s; }
+.checkout-btn:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,90,26,0.35); }
+.security-note { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 12px; justify-content: center; }
+.empty-cart { text-align: center; padding: 80px 40px; background: white; border-radius: 16px; border: 1px solid var(--border); }
+.empty-cart-icon { font-size: 64px; margin-bottom: 20px; }
+.empty-cart h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; margin-bottom: 10px; }
+.empty-cart p { color: var(--muted); margin-bottom: 28px; }
+
+/* ===== LOGIN PAGE ===== */
+.login-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-left { background: var(--dark); display: flex; flex-direction: column; justify-content: center; padding: 80px; position: relative; overflow: hidden; }
+.login-left::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 70% 60%, #F05A1A15, transparent); }
+.login-left-content { position: relative; z-index: 1; }
+.login-logo { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.08em; color: white; margin-bottom: 40px; }
+.login-logo span { color: var(--orange); }
+.login-headline { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: white; line-height: 0.95; letter-spacing: 0.03em; margin-bottom: 24px; }
+.login-headline span { color: var(--orange); }
+.login-perks { list-style: none; }
+.login-perks li { display: flex; align-items: center; gap: 12px; color: #aaa; font-size: 15px; padding: 10px 0; }
+.login-perks li::before { content: '✓'; color: var(--orange); font-weight: 700; font-size: 16px; }
+.login-right { background: var(--light-bg); display: flex; align-items: center; justify-content: center; padding: 60px; }
+.login-form-wrap { width: 100%; max-width: 420px; }
+.login-form-wrap h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.login-form-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; color: #555; }
+.form-group input {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 16px;
+  font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s;
+  background: white;
+}
+.form-group input:focus { border-color: var(--orange); }
+.form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 13px; }
+.remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.remember input { accent-color: var(--orange); }
+.forgot-link { color: var(--orange); cursor: pointer; font-weight: 600; }
+.forgot-link:hover { text-decoration: underline; }
+.btn-submit { width: 100%; background: var(--orange); color: white; border: none; border-radius: 10px; padding: 16px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; margin-bottom: 16px; }
+.btn-submit:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,90,26,0.35); }
+.divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 13px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.register-link { text-align: center; font-size: 14px; color: var(--muted); }
+.register-link a { color: var(--orange); font-weight: 600; cursor: pointer; }
+.register-link a:hover { text-decoration: underline; }
+
+/* ===== CONTACT PAGE ===== */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
+.contact-info {}
+.contact-info h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 0.04em; margin-bottom: 20px; }
+.contact-info p { color: #555; font-size: 15px; line-height: 1.7; margin-bottom: 40px; }
+.contact-cards { display: flex; flex-direction: column; gap: 16px; }
+.contact-card { background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--border); display: flex; gap: 16px; align-items: flex-start; }
+.contact-card-icon { font-size: 24px; }
+.contact-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.contact-card-val { font-size: 14px; color: #555; }
+.contact-card-val a { color: var(--orange); text-decoration: none; }
+.contact-form-wrap { background: white; border-radius: 16px; padding: 40px; border: 1px solid var(--border); }
+.contact-form-wrap h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.04em; margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; resize: vertical; min-height: 120px; }
+.form-group textarea:focus { border-color: var(--orange); }
+.form-select { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none; cursor: pointer; background: white; }
+
+/* ===== ABOUT PAGE ===== */
+.about-hero { background: var(--dark); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+.about-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 70% at 50% 50%, #F05A1A12, transparent); }
+.about-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: white; letter-spacing: 0.04em; position: relative; z-index: 1; margin-bottom: 20px; }
+.about-hero h1 span { color: var(--orange); }
+.about-hero p { color: #888; font-size: 18px; max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 80px 40px; }
+.about-card { background: white; border-radius: 16px; padding: 40px 32px; border: 1px solid var(--border); text-align: center; }
+.about-card-icon { font-size: 48px; margin-bottom: 20px; }
+.about-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 12px; }
+.about-card p { font-size: 14px; color: #666; line-height: 1.7; }
+.about-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--orange); line-height: 1; margin-bottom: 8px; }
+.timeline { max-width: 800px; margin: 0 auto; padding: 0 40px 80px; }
+.timeline h2 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 0.04em; margin-bottom: 48px; text-align: center; }
+.timeline-item { display: grid; grid-template-columns: 100px 1fr; gap: 24px; margin-bottom: 32px; align-items: flex-start; }
+.timeline-year { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); text-align: right; padding-top: 4px; }
+.timeline-content { border-left: 2px solid var(--border); padding-left: 24px; }
+.timeline-content h4 { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.timeline-content p { font-size: 14px; color: #666; line-height: 1.6; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--dark); color: #999; padding: 60px 0 0; }
+.footer-inner { max-width: 1400px; margin: 0 auto; padding: 0 40px 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+.footer-brand .logo { color: white; margin-bottom: 16px; display: inline-block; }
+.footer-brand p { font-size: 14px; line-height: 1.7; color: #777; max-width: 280px; margin-bottom: 24px; }
+.social-links { display: flex; gap: 10px; }
+.social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+.social-link:hover { border-color: var(--orange); background: rgba(240,90,26,0.1); }
+.footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); font-family: 'DM Mono', monospace; margin-bottom: 20px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 14px; color: #777; text-decoration: none; cursor: pointer; transition: color 0.15s; }
+.footer-col ul li a:hover { color: white; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 40px; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #555; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { color: #555; text-decoration: none; cursor: pointer; }
+.footer-bottom-links a:hover { color: var(--orange); }
+
+/* ===== CATALOG PAGE ===== */
+.catalog-hero { background: var(--dark); padding: 80px 40px; text-align: center; }
+.catalog-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: white; letter-spacing: 0.04em; margin-bottom: 16px; }
+.catalog-hero p { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; }
+.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
+.catalog-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; transition: all 0.25s; }
+.catalog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+.catalog-img { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 72px; background: linear-gradient(135deg, #e8e4df, #d0cbc4); }
+.catalog-info { padding: 24px; }
+.catalog-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.catalog-info p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 16px; }
+.catalog-pages { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.1em; }
+.download-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: white; padding: 10px 18px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 14px; transition: background 0.2s; border: none; }
+.download-btn:hover { background: var(--orange); }
+
+/* ===== SIZING PAGE ===== */
+.sizing-layout { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+.sizing-tabs { display: flex; gap: 4px; margin-bottom: 36px; background: white; padding: 6px; border-radius: 10px; border: 1px solid var(--border); }
+.sizing-tab { flex: 1; padding: 10px; border: none; background: none; border-radius: 7px; font-weight: 600; font-size: 13px; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s; }
+.sizing-tab.active { background: var(--orange); color: white; }
+.size-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 24px; }
+.size-table th { background: var(--dark); color: white; padding: 14px 20px; font-size: 12px; letter-spacing: 0.1em; text-align: left; font-family: 'DM Mono', monospace; }
+.size-table td { padding: 14px 20px; font-size: 14px; border-bottom: 1px solid var(--border); }
+.size-table tr:last-child td { border: none; }
+.size-table tr:hover td { background: var(--light-bg); }
+
+/* ===== ANIMATIONS ===== */
+.fade-in { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.slide-up { animation: slideUp 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* ===== MOBILE ===== */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
+.mobile-nav { display: none; position: fixed; inset: 0; background: white; z-index: 500; padding: 80px 40px 40px; overflow-y: auto; }
+.mobile-nav.open { display: block; }
+.mobile-nav-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 24px; cursor: pointer; }
+.mobile-nav a { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.06em; color: var(--dark); padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; text-decoration: none; }
+.mobile-nav a:hover { color: var(--orange); }
+.mobile-nav a.highlight { color: var(--orange); }
+
+@media (max-width: 1100px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .cat-grid, .ranges-grid { grid-template-columns: repeat(3, 1fr); }
+  .banner-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-stats { display: none; }
+  .products-layout { grid-template-columns: 1fr; }
+  .filters-sidebar { display: none; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-detail-layout { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .login-page { grid-template-columns: 1fr; }
+  .login-left { display: none; }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .cart-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 8px 16px; font-size: 10px; }
+  .topbar-right { gap: 12px; }
+  .header-inner { padding: 0 16px; }
+  .section { padding: 48px 16px; }
+  .cat-grid, .ranges-grid { grid-template-columns: repeat(2, 1fr); }
+  .banner-grid { grid-template-columns: 1fr; }
+  .value-inner { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .products-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-hero h1 { font-size: 52px; }
+  .hero-title { font-size: 48px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🛒</span>
+  <span id="toast-msg">Item added to cart!</span>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+  <div class="search-box" onclick="event.stopPropagation()">
+    <div class="search-input-wrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, styles, codes..." />
+      <button class="search-submit" onclick="doSearch()">Search</button>
+    </div>
+    <div class="search-suggestions">
+      <h4>Popular Searches</h4>
+      <div class="search-tags">
+        <span class="search-tag" onclick="searchFor('flame resistant jackets')">Flame Resistant Jackets</span>
+        <span class="search-tag" onclick="searchFor('hi vis vest')">Hi-Vis Vest</span>
+        <span class="search-tag" onclick="searchFor('safety boots')">Safety Boots</span>
+        <span class="search-tag" onclick="searchFor('cut resistant gloves')">Cut Resistant Gloves</span>
+        <span class="search-tag" onclick="searchFor('safety helmet')">Safety Helmet</span>
+        <span class="search-tag" onclick="searchFor('rain jacket')">Rain Jacket</span>
+        <span class="search-tag" onclick="searchFor('coverall')">Coverall</span>
+        <span class="search-tag" onclick="searchFor('work trousers')">Work Trousers</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a onclick="navigate('home')">Home</a>
+  <a onclick="navigate('products', 'clothing')">Clothing</a>
+  <a onclick="navigate('products', 'footwear')">Footwear</a>
+  <a onclick="navigate('products', 'gloves')">Gloves</a>
+  <a onclick="navigate('products', 'ppe')">PPE</a>
+  <a onclick="navigate('products', 'new')">New Products</a>
+  <a onclick="navigate('catalog')" >Online Catalog</a>
+  <a onclick="navigate('about')">About Us</a>
+  <a onclick="navigate('contact')">Contact Us</a>
+  <a onclick="navigate('sizing')">Sizing Guide</a>
+  <a class="highlight" onclick="navigate('login')">Log In →</a>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>🇺🇸 US Market &nbsp;|&nbsp; <a onclick="navigate('home')">English</a></div>
+  <div class="topbar-right">
+    <a onclick="navigate('contact')">Contact Us</a>
+    <a onclick="navigate('catalog')">Online Catalog</a>
+    <a onclick="navigate('sizing')">Sizing Guide</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <span class="logo" onclick="navigate('home')">PORT<span>WEST</span></span>
+    <nav>
+      <ul>
+        <li>
+          <span>Clothing ▾</span>
+          <div class="dropdown">
+            <div class="dropdown-section">
+              <h4>All Weather</h4>
+              <a onclick="navigate('products','all-weather')">All Weather Protection</a>
+              <a onclick="navigate('products','rain-jackets')">Rain Jackets</a>
+              <a onclick="navigate('products','softshell')">Softshell Jackets</a>
+              <a onclick="navigate('products','fleeces')">Fleeces</a>
+              <a onclick="navigate('products','bodywarmers')">Bodywarmers</a>
+              <a onclick="navigate('products','base-layers')">Base Layers</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>Flame Resistant</h4>
+              <a onclick="navigate('products','fr-coveralls')">Coveralls</a>
+              <a onclick="navigate('products','fr-shirts')">Shirts</a>
+              <a onclick="navigate('products','fr-t-shirts')">T-Shirts</a>
+              <a onclick="navigate('products','fr-vests')">Vests</a>
+              <a onclick="navigate('products','fr-pants')">Pants</a>
+              <a onclick="navigate('products','fr-jackets')">Jackets</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>High Visibility</h4>
+              <a onclick="navigate('products','hv-jackets')">Jackets</a>
+              <a onclick="navigate('products','hv-pants')">Pants</a>
+              <a onclick="navigate('products','hv-polo')">Polo Shirts</a>
+              <a onclick="navigate('products','hv-vests')">Vests</a>
+              <a onclick="navigate('products','hv-sweat')">Sweatshirts</a>
+              <a onclick="navigate('products','hv-t-shirts')">T-Shirts</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>Workwear</h4>
+              <a onclick="navigate('products','work-pants')">Work Pants</a>
+              <a onclick="navigate('products','coveralls')">Coveralls</a>
+              <a onclick="navigate('products','shorts')">Shorts</a>
+              <a onclick="navigate('products','polo')">Polo Shirts</a>
+              <a onclick="navigate('products','t-shirts')">T-Shirts</a>
+              <a onclick="navigate('products','leggings')">Leggings</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span>Footwear ▾</span>
+          <div class="dropdown">
+            <div class="dropdown-section">
+              <h4>Foot Protection</h4>
+              <a onclick="navigate('products','boots')">Boots</a>
+              <a onclick="navigate('products','shoes')">Shoes</a>
+              <a onclick="navigate('products','trainers')">Trainers</a>
+              <a onclick="navigate('products','wellingtons')">Wellingtons</a>
+              <a onclick="navigate('products','rigger-boots')">Rigger Boots</a>
+              <a onclick="navigate('products','socks')">Socks</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>BASE Collection</h4>
+              <a onclick="navigate('products','base-fortrex')">Fortrex Range</a>
+              <a onclick="navigate('products','base-i4')">i4 Range</a>
+              <a onclick="navigate('products','base-kaptiv')">Kaptiv Range</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span>Gloves ▾</span>
+          <div class="dropdown">
+            <div class="dropdown-section">
+              <h4>Hand Protection</h4>
+              <a onclick="navigate('products','cut-gloves')">Cut Resistant</a>
+              <a onclick="navigate('products','chemical-gloves')">Chemical Gloves</a>
+              <a onclick="navigate('products','impact-gloves')">Impact Gloves</a>
+              <a onclick="navigate('products','welders-gloves')">Welders Gloves</a>
+              <a onclick="navigate('products','cold-gloves')">Cold Protection</a>
+              <a onclick="navigate('products','disposable-gloves')">Disposable Gloves</a>
+              <a onclick="navigate('products','grip-gloves')">Grip Gloves</a>
+              <a onclick="navigate('products','liner-gloves')">Liner Gloves</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span>PPE ▾</span>
+          <div class="dropdown">
+            <div class="dropdown-section">
+              <h4>Eye Protection</h4>
+              <a onclick="navigate('products','spectacles')">Safety Spectacles</a>
+              <a onclick="navigate('products','goggles')">Safety Goggles</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>Head Protection</h4>
+              <a onclick="navigate('products','helmets')">Safety Helmets</a>
+              <a onclick="navigate('products','bump-caps')">Bump Caps</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>Hearing</h4>
+              <a onclick="navigate('products','ear-muffs')">Ear Muffs</a>
+              <a onclick="navigate('products','ear-plugs')">Ear Plugs</a>
+            </div>
+            <div class="dropdown-section">
+              <h4>Respiratory</h4>
+              <a onclick="navigate('products','respirators')">Disposable Respirators</a>
+            </div>
+          </div>
+        </li>
+        <li><a onclick="navigate('about')">About</a></li>
+        <li><a onclick="navigate('products','new')" style="color:var(--orange)">New ✦</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" onclick="openSearch()" title="Search">🔍</button>
+      <button class="cart-btn" onclick="navigate('cart')">
+        🛒 <span style="font-size:13px;font-weight:600;" id="cartLabel">Cart</span>
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+      <button class="hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+      <a class="btn-login" onclick="navigate('login')">Log In</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-eyebrow slide-up">// Safety Workwear & PPE</p>
+        <h1 class="hero-title slide-up delay-1">ONE STOP<br>SHOP FOR<br><span>SAFETY</span></h1>
+        <p class="hero-desc slide-up delay-2">Premium workwear, PPE, and safety equipment trusted by industries worldwide. Drop shipping available direct from our warehouse to your customers.</p>
+        <div class="hero-ctas slide-up delay-3">
+          <button class="btn-primary" onclick="navigate('products','all')">Shop All Products</button>
+          <button class="btn-secondary" onclick="navigate('catalog')">View Catalog</button>
+        </div>
+      </div>
+      <div class="hero-stats slide-up delay-4">
+        <div class="stat"><div class="stat-num">378+</div><div class="stat-label">Styles Available</div></div>
+        <div class="stat"><div class="stat-num">10</div><div class="stat-label">Product Ranges</div></div>
+        <div class="stat"><div class="stat-num">1937</div><div class="stat-label">Est. Year</div></div>
+        <div class="stat"><div class="stat-num">130+</div><div class="stat-label">Countries</div></div>
+        <div class="stat"><div class="stat-num">4K+</div><div class="stat-label">Products</div></div>
+        <div class="stat"><div class="stat-num">24H</div><div class="stat-label">Same-Day Ship</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <div class="value-props">
+    <div class="value-inner">
+      <div class="value-item"><div class="value-icon">🏪</div><div><div class="value-title">One Stop Shop</div><div class="value-sub">378+ Styles Across 10 Ranges</div></div></div>
+      <div class="value-item"><div class="value-icon">⚡</div><div><div class="value-title">Same Day Shipping</div><div class="value-sub">Fast, Reliable Service</div></div></div>
+      <div class="value-item"><div class="value-icon">🚚</div><div><div class="value-title">Drop Shipping Available</div><div class="value-sub">Direct From Our Warehouse</div></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-label">Browse by Category</div><div class="section-title">Product Ranges</div></div>
+      <span class="section-link" onclick="navigate('products','all')">View All →</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card fade-in" onclick="navigate('products','flame-resistant')"><div class="cat-img-placeholder">🔥</div><div class="cat-body"><div class="cat-name">Flame Resistant</div><div class="cat-count">45+ styles</div></div></div>
+      <div class="cat-card fade-in" onclick="navigate('products','high-visibility')"><div class="cat-img-placeholder">🦺</div><div class="cat-body"><div class="cat-name">High Visibility</div><div class="cat-count">60+ styles</div></div></div>
+      <div class="cat-card fade-in" onclick="navigate('products','workwear')"><div class="cat-img-placeholder">👷</div><div class="cat-body"><div class="cat-name">Workwear</div><div class="cat-count">80+ styles</div></div></div>
+      <div class="cat-card fade-in" onclick="navigate('products','footwear')"><div class="cat-img-placeholder">👟</div><div class="cat-body"><div class="cat-name">Footwear</div><div class="cat-count">35+ styles</div></div></div>
+      <div class="cat-card fade-in" onclick="navigate('products','gloves')"><div class="cat-img-placeholder">🧤</div><div class="cat-body"><div class="cat-name">Hand Protection</div><div class="cat-count">50+ styles</div></div></div>
+      <div class="cat-card fade-in" onclick="navigate('products','ppe')"><div class="cat-img-placeholder">⛑️</div><div class="cat-body"><div class="cat-name">Head Protection</div><div class="cat-count">25+ styles</div></div></div>
+    </div>
+  </div>
+
+  <!-- BANNERS -->
+  <div class="banners">
+    <div class="section">
+      <div class="section-header" style="margin-bottom:28px;">
+        <div><div class="section-label" style="color:#555">Featured</div><div class="section-title" style="color:white">Collections</div></div>
+      </div>
+      <div class="banner-grid">
+        <div class="banner-card" onclick="navigate('products','flame-resistant')">
+          <div class="banner-bg banner-bg-1">🔥</div>
+          <div class="banner-content"><div class="banner-label">Featured Range</div><div class="banner-title">IFR Flame<br>Resistant</div><span class="banner-cta">Shop Now</span></div>
+        </div>
+        <div class="banner-card" onclick="navigate('contact')">
+          <div class="banner-bg banner-bg-2">⚙️</div>
+          <div class="banner-content"><div class="banner-label">Custom Orders</div><div class="banner-title">Custom<br>Express</div><span class="banner-cta">Learn More</span></div>
+        </div>
+        <div class="banner-card" onclick="navigate('products','new')">
+          <div class="banner-bg banner-bg-3">✦</div>
+          <div class="banner-content"><div class="banner-label">Just Arrived</div><div class="banner-title">New<br>Products</div><span class="banner-cta">View New</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANGES -->
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-label">All Ranges</div><div class="section-title">Shop by Range</div></div>
+    </div>
+    <div class="ranges-grid">
+      <div class="range-card fade-in" onclick="navigate('products','flame-resistant')"><div class="range-bg range-bg-1">🔥</div><div class="range-overlay"></div><div class="range-name"><span>Protection</span>Flame Resistant</div></div>
+      <div class="range-card fade-in" onclick="navigate('products','high-visibility')"><div class="range-bg range-bg-2">🦺</div><div class="range-overlay"></div><div class="range-name"><span>Visibility</span>High Visibility</div></div>
+      <div class="range-card fade-in" onclick="navigate('products','workwear')"><div class="range-bg range-bg-3">👷</div><div class="range-overlay"></div><div class="range-name"><span>Apparel</span>Workwear</div></div>
+      <div class="range-card fade-in" onclick="navigate('products','footwear')"><div class="range-bg range-bg-4">👟</div><div class="range-overlay"></div><div class="range-name"><span>Safety</span>Footwear</div></div>
+      <div class="range-card fade-in" onclick="navigate('products','gloves')"><div class="range-bg range-bg-5">🧤</div><div class="range-overlay"></div><div class="range-name"><span>Protection</span>Hand Protection</div></div>
+      <div class="range-card fade-in" onclick="navigate('products','ppe')"><div class="range-bg range-bg-6">⛑️</div><div class="range-overlay"></div><div class="range-name"><span>PPE</span>Head Protection</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <div style="background:var(--dark);padding:80px 0;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+      <div>
+        <div class="section-label">Our Story</div>
+        <div class="section-title" style="color:white;font-size:52px;margin-bottom:20px;">TRUSTED SINCE<br><span style="color:var(--orange)">1937</span></div>
+        <p style="color:#888;font-size:15px;line-height:1.7;margin-bottom:28px;">From humble beginnings in Ireland, Portwest has grown into one of the world's leading workwear manufacturers. We operate in 130+ countries with 4,000+ products across all major PPE and workwear categories.</p>
+        <button class="btn-primary" onclick="navigate('about')">Our Story →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="stat" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);"><div class="stat-num">130+</div><div class="stat-label">Countries</div></div>
+        <div class="stat" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);"><div class="stat-num">4K+</div><div class="stat-label">Products</div></div>
+        <div class="stat" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);"><div class="stat-num">87yr</div><div class="stat-label">Experience</div></div>
+        <div class="stat" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);"><div class="stat-num">1day</div><div class="stat-label">Ship Time</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PRODUCTS PAGE ==================== -->
+<div class="page" id="page-products">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb">
+        <a onclick="navigate('home')">Home</a>
+        <span>/</span>
+        <a id="breadcat">Products</a>
+        <span>/</span>
+        <span id="breadtitle" style="color:white">All Products</span>
+      </div>
+      <h1 id="products-title">All Products</h1>
+      <p id="products-subtitle">Browse our full range of safety workwear and PPE</p>
+    </div>
+  </div>
+  <div class="products-layout">
+    <!-- Filters -->
+    <div class="filters-sidebar">
+      <div class="filter-group">
+        <h4>Filters <span id="filters-clear-btn" onclick="clearFilters()" style="color:var(--orange);font-size:12px;cursor:pointer;font-weight:600;">Clear All</span></h4>
+      </div>
+      <div class="filter-group">
+        <h4>Category <span>›</span></h4>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Jackets <span class="filter-count">24</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Pants <span class="filter-count">18</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Shirts <span class="filter-count">15</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Coveralls <span class="filter-count">12</span></label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Vests <span class="filter-count">9</span></label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Color <span>›</span></h4>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#F05A1A" title="Orange" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#1e3a5f" title="Navy" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#2d5a27" title="Green" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#111" title="Black" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#e5e7eb;border:1px solid #ccc" title="Grey" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#fbbf24" title="Yellow" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#3b82f6" title="Blue" onclick="this.classList.toggle('active')"></div>
+          <div class="color-swatch" style="background:#dc2626" title="Red" onclick="this.classList.toggle('active')"></div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Size <span>›</span></h4>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> XS</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> S</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> M</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> L</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> XL</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> 2XL</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> 3XL</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Price Range <span>›</span></h4>
+        <div class="price-range">
+          <input class="price-input" type="number" placeholder="$0" id="priceMin" />
+          <span style="color:var(--muted)">—</span>
+          <input class="price-input" type="number" placeholder="$500" id="priceMax" />
+        </div>
+        <button class="btn-primary" style="margin-top:12px;padding:8px 16px;font-size:12px;" onclick="applyFilter()">Apply</button>
+      </div>
+      <div class="filter-group">
+        <h4>Features <span>›</span></h4>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Flame Resistant</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Hi-Visibility</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Waterproof</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Insulated</label>
+          <label class="filter-option"><input type="checkbox" onchange="applyFilter()"> Anti-Static</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="products-main">
+      <div class="products-toolbar">
+        <span class="products-count" id="products-count">Showing 12 of 378 products</span>
+        <select class="sort-select" onchange="showToast('Sorted!')">
+          <option>Sort: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Best Selling</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PRODUCT DETAIL PAGE ==================== -->
+<div class="page" id="page-detail">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb">
+        <a onclick="navigate('home')">Home</a>
+        <span>/</span>
+        <a onclick="navigate('products','all')">Products</a>
+        <span>/</span>
+        <span id="detail-breadcrumb" style="color:white">Product</span>
+      </div>
+    </div>
+  </div>
+  <div class="product-detail-layout">
+    <div class="product-gallery">
+      <div class="main-img-wrap" id="detail-main-img">🔥</div>
+      <div class="thumb-row">
+        <div class="thumb active" onclick="selectThumb(this, '🔥')">🔥</div>
+        <div class="thumb" onclick="selectThumb(this, '📸')">📸</div>
+        <div class="thumb" onclick="selectThumb(this, '🏷️')">🏷️</div>
+        <div class="thumb" onclick="selectThumb(this, '📐')">📐</div>
+      </div>
+    </div>
+    <div class="product-detail-info">
+      <div class="product-detail-code" id="detail-code">FR-JAC-001</div>
+      <h1 class="product-detail-name" id="detail-name">FR Jacket</h1>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">4.8 (124 reviews)</span>
+      </div>
+      <div class="product-detail-price" id="detail-price">$89.99</div>
+      <p class="product-detail-desc" id="detail-desc">Premium flame resistant jacket for industrial use. Meets NFPA 70E and ASTM F1506 standards for arc flash protection. Durable construction with multiple pockets.</p>
+      
+      <div class="option-label">Color <span id="selected-color" style="color:var(--muted);font-weight:400">— Select</span></div>
+      <div class="color-options">
+        <div class="color-option" style="background:#F05A1A" title="Orange" onclick="selectColor(this,'Orange')"></div>
+        <div class="color-option" style="background:#1e3a5f" title="Navy" onclick="selectColor(this,'Navy')"></div>
+        <div class="color-option" style="background:#111" title="Black" onclick="selectColor(this,'Black')"></div>
+        <div class="color-option" style="background:#2d5a27" title="Green" onclick="selectColor(this,'Green')"></div>
+        <div class="color-option" style="background:#fbbf24" title="Yellow" onclick="selectColor(this,'Yellow')"></div>
+      </div>
+
+      <div class="option-label">Size <span id="selected-size" style="color:var(--muted);font-weight:400">— Select</span> <span style="color:var(--orange);font-size:11px;cursor:pointer;" onclick="navigate('sizing')">Size Guide →</span></div>
+      <div class="size-grid">
+        <button class="size-btn" onclick="selectSize(this,'XS')">XS</button>
+        <button class="size-btn" onclick="selectSize(this,'S')">S</button>
+        <button class="size-btn active" onclick="selectSize(this,'M')">M</button>
+        <button class="size-btn" onclick="selectSize(this,'L')">L</button>
+        <button class="size-btn" onclick="selectSize(this,'XL')">XL</button>
+        <button class="size-btn" onclick="selectSize(this,'2XL')">2XL</button>
+        <button class="size-btn" onclick="selectSize(this,'3XL')">3XL</button>
+        <button class="size-btn unavailable" title="Out of Stock">4XL</button>
+      </div>
+
+      <div class="qty-row">
+        <span class="qty-label">Qty</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-val" id="qty-val">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <span style="font-size:13px;color:var(--success)">✓ In Stock (48 available)</span>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn-cart-large" onclick="addDetailToCart()">Add to Cart — <span id="detail-total">$89.99</span></button>
+        <button class="btn-wishlist" onclick="showToast('❤️ Added to Wishlist!')">♡</button>
+      </div>
+
+      <ul class="product-features">
+        <li><span class="feature-icon">🔥</span> Meets NFPA 70E Arc Flash Standards</li>
+        <li><span class="feature-icon">💧</span> Water Resistant Outer Shell</li>
+        <li><span class="feature-icon">⚡</span> Anti-Static Properties</li>
+        <li><span class="feature-icon">🌡️</span> Rated to -30°C / -22°F</li>
+        <li><span class="feature-icon">🚚</span> Same Day Shipping Available</li>
+      </ul>
+
+      <div class="cert-badges">
+        <span class="cert-badge">NFPA 70E</span>
+        <span class="cert-badge">ASTM F1506</span>
+        <span class="cert-badge">CAT 2</span>
+        <span class="cert-badge">ISO 11612</span>
+        <span class="cert-badge">UL Listed</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CART PAGE ==================== -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span style="color:white">Shopping Cart</span></div>
+      <h1>Shopping Cart</h1>
+      <p>Review your items before checkout</p>
+    </div>
+  </div>
+  <div class="cart-layout">
+    <div class="cart-items" id="cart-items-container"></div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span class="price" id="cart-subtotal">$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span class="price" style="color:var(--success)">FREE</span></div>
+      <div class="summary-row"><span>Tax (8%)</span><span class="price" id="cart-tax">$0.00</span></div>
+      <div class="promo-row">
+        <div class="promo-input-wrap">
+          <input class="promo-input" type="text" placeholder="Promo code" id="promoCode" />
+          <button class="promo-apply" onclick="applyPromo()">Apply</button>
+        </div>
+      </div>
+      <div class="summary-row total"><span>Total</span><span class="price" id="cart-total">$0.00</span></div>
+      <button class="checkout-btn" onclick="navigate('checkout')">Proceed to Checkout →</button>
+      <div class="security-note">🔒 Secure checkout with SSL encryption</div>
+      <button onclick="navigate('products','all')" style="width:100%;background:none;border:none;color:var(--orange);font-size:13px;cursor:pointer;margin-top:14px;font-weight:600;">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT PAGE ==================== -->
+<div class="page" id="page-checkout">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><a onclick="navigate('cart')">Cart</a><span>/</span><span style="color:white">Checkout</span></div>
+      <h1>Checkout</h1>
+    </div>
+  </div>
+  <div style="max-width:1000px;margin:0 auto;padding:48px 40px;display:grid;grid-template-columns:1fr 380px;gap:40px;">
+    <div>
+      <div class="filter-group" style="background:white;border-radius:14px;padding:32px;border:1px solid var(--border);margin-bottom:24px;">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin-bottom:24px;">Shipping Information</h3>
+        <div class="form-row" style="margin-bottom:16px;"><div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Company (Optional)</label><input type="text" placeholder="Company Inc."></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Email</label><input type="email" placeholder="john@company.com"></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Address</label><input type="text" placeholder="123 Main Street"></div>
+        <div class="form-row" style="margin-bottom:16px;"><div class="form-group"><label>City</label><input type="text" placeholder="New York"></div><div class="form-group"><label>State</label><input type="text" placeholder="NY"></div></div>
+        <div class="form-row"><div class="form-group"><label>ZIP Code</label><input type="text" placeholder="10001"></div><div class="form-group"><label>Country</label><select class="form-select"><option>United States</option><option>Canada</option><option>Mexico</option></select></div></div>
+      </div>
+      <div style="background:white;border-radius:14px;padding:32px;border:1px solid var(--border);">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin-bottom:24px;">Payment Information</h3>
+        <div class="form-group" style="margin-bottom:16px;"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456"></div>
+        <div class="form-row" style="margin-bottom:16px;"><div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div><div class="form-group"><label>CVV</label><input type="text" placeholder="123"></div></div>
+        <div class="form-group"><label>Name on Card</label><input type="text" placeholder="John Smith"></div>
+        <button class="btn-submit" style="margin-top:28px;" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </div>
+    <div class="cart-summary" style="position:sticky;top:100px;height:fit-content;">
+      <h3>Order Summary</h3>
+      <div id="checkout-items" style="margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:16px;"></div>
+      <div class="summary-row"><span>Subtotal</span><span class="price" id="checkout-subtotal">$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span class="price" style="color:var(--success)">FREE</span></div>
+      <div class="summary-row"><span>Tax</span><span class="price" id="checkout-tax">$0.00</span></div>
+      <div class="summary-row total"><span>Total</span><span class="price" id="checkout-total">$0.00</span></div>
+      <div class="security-note" style="margin-top:16px;">🔒 256-bit SSL Encryption</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER CONFIRMED PAGE ==================== -->
+<div class="page" id="page-confirmed">
+  <div style="max-width:600px;margin:0 auto;padding:100px 40px;text-align:center;">
+    <div style="font-size:80px;margin-bottom:24px;">✅</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:0.04em;margin-bottom:16px;">Order Confirmed!</h1>
+    <p style="color:#666;font-size:16px;line-height:1.7;margin-bottom:8px;">Thank you for your order. You'll receive a confirmation email shortly.</p>
+    <p style="color:var(--orange);font-family:'DM Mono',monospace;font-size:14px;margin-bottom:40px;">Order #PW-2026-<span id="order-num">48291</span></p>
+    <div style="background:white;border-radius:14px;padding:28px;border:1px solid var(--border);margin-bottom:32px;">
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:#888">Estimated Delivery</span><span style="font-weight:700">2–4 Business Days</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:#888">Shipping Method</span><span style="font-weight:700">Standard Ground</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:#888">Tracking</span><span style="color:var(--orange);font-weight:700;cursor:pointer;">Available in 24hrs</span></div>
+    </div>
+    <button class="btn-primary" onclick="navigate('home')">Back to Home</button>
+    <button class="btn-secondary" style="color:var(--dark);border-color:var(--border);margin-left:12px;" onclick="navigate('products','all')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div class="page" id="page-login">
+  <div class="login-page">
+    <div class="login-left">
+      <div class="login-left-content">
+        <div class="login-logo">PORT<span>WEST</span></div>
+        <div class="login-headline">TRADE<br><span>PORTAL</span></div>
+        <ul class="login-perks">
+          <li>Wholesale pricing for trade accounts</li>
+          <li>Real-time stock availability</li>
+          <li>Drop shipping directly to your customers</li>
+          <li>Order history and invoice management</li>
+          <li>Custom embroidery and branding options</li>
+          <li>Dedicated account manager support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-form-wrap">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your Portwest trade account</p>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@company.com" id="login-email"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" id="login-pass"></div>
+        <div class="form-options">
+          <label class="remember"><input type="checkbox"> Remember me</label>
+          <span class="forgot-link" onclick="showToast('📧 Password reset email sent!')">Forgot password?</span>
+        </div>
+        <button class="btn-submit" onclick="doLogin()">Sign In →</button>
+        <div class="divider">or</div>
+        <div class="register-link">Don't have an account? <a onclick="navigate('register')">Apply for a Trade Account</a></div>
+        <div style="margin-top:20px;padding:16px;background:var(--light-bg);border-radius:8px;border:1px solid var(--border);">
+          <p style="font-size:12px;color:#888;margin-bottom:8px;">Demo credentials:</p>
+          <p style="font-family:'DM Mono',monospace;font-size:12px;color:#555;">Email: demo@portwest.com</p>
+          <p style="font-family:'DM Mono',monospace;font-size:12px;color:#555;">Password: demo123</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+<div class="page" id="page-register">
+  <div class="page-header"><div class="page-header-inner"><div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span style="color:white">Apply for Trade Account</span></div><h1>Trade Account Application</h1><p>Join thousands of businesses using Portwest</p></div></div>
+  <div style="max-width:800px;margin:0 auto;padding:60px 40px;">
+    <div style="background:white;border-radius:16px;padding:40px;border:1px solid var(--border);">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;margin-bottom:28px;">Business Information</h3>
+      <div class="form-row" style="margin-bottom:16px;"><div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Company Name</label><input type="text" placeholder="ABC Safety Inc."></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Business Email</label><input type="email" placeholder="jane@abcsafety.com"></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Business Type</label><select class="form-select"><option>Distributor / Reseller</option><option>Direct End User</option><option>Online Retailer</option><option>Corporate Account</option></select></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Expected Annual Volume</label><select class="form-select"><option>$0 – $10,000</option><option>$10,000 – $50,000</option><option>$50,000 – $250,000</option><option>$250,000+</option></select></div>
+      <div class="form-group" style="margin-bottom:24px;"><label>Create Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-submit" onclick="doRegister()">Submit Application →</button>
+      <p style="font-size:12px;color:#888;margin-top:12px;">Applications typically reviewed within 1–2 business days. Already have an account? <span onclick="navigate('login')" style="color:var(--orange);cursor:pointer;font-weight:600;">Sign In</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>ABOUT <span>PORTWEST</span></h1>
+    <p>For over 85 years, we've been dedicated to making workplaces safer around the world.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card fade-in"><div class="about-num">1937</div><h3>Founded</h3><p>Started in Westport, Ireland by the Hughes family, Portwest has grown from a small manufacturer into a global leader in workwear and safety.</p></div>
+    <div class="about-card fade-in"><div class="about-num">130+</div><h3>Countries</h3><p>We operate in over 130 countries worldwide, with distribution centers strategically located to provide fast, reliable delivery.</p></div>
+    <div class="about-card fade-in"><div class="about-num">4,000+</div><h3>Products</h3><p>From flame resistant coveralls to safety glasses, we offer one of the most comprehensive ranges of workwear and PPE available.</p></div>
+    <div class="about-card fade-in"><div class="about-num">ISO</div><h3>Certified</h3><p>ISO 9001 certified with rigorous quality control. Every product is tested to meet or exceed international safety standards.</p></div>
+    <div class="about-card fade-in"><div class="about-num">↻</div><h3>Sustainable</h3><p>Our Portwest Planet initiative drives sustainability across our supply chain, from recycled materials to carbon-neutral shipping options.</p></div>
+    <div class="about-card fade-in"><div class="about-num">🏆</div><h3>Award Winning</h3><p>Multiple international awards recognizing our innovation, quality, and commitment to worker safety across all industries.</p></div>
+  </div>
+  <div class="timeline">
+    <h2>Our History</h2>
+    <div class="timeline-item"><div class="timeline-year">1937</div><div class="timeline-content"><h4>Founded in Ireland</h4><p>Thomas Hughes established Portwest in Westport, Co. Mayo, Ireland, with a focus on traditional workwear manufacturing.</p></div></div>
+    <div class="timeline-item"><div class="timeline-year">1980</div><div class="timeline-content"><h4>European Expansion</h4><p>Portwest expanded its reach across Europe, establishing distribution in the UK, Germany, and France.</p></div></div>
+    <div class="timeline-item"><div class="timeline-year">1998</div><div class="timeline-content"><h4>Global Distribution</h4><p>Launch of global distribution network, reaching customers in North America, Australia, and Asia.</p></div></div>
+    <div class="timeline-item"><div class="timeline-year">2010</div><div class="timeline-content"><h4>PPE Innovation</h4><p>Expanded into full PPE product range including respiratory, eye, and head protection. Launched own BASE footwear range.</p></div></div>
+    <div class="timeline-item"><div class="timeline-year">2018</div><div class="timeline-content"><h4>Portwest Planet Launch</h4><p>Launched our sustainability initiative, committing to eco-friendly manufacturing and responsible supply chain management.</p></div></div>
+    <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-content"><h4>130+ Countries</h4><p>Now serving over 130 countries with 4,000+ products and a workforce of 5,000+ dedicated to safety innovation.</p></div></div>
+  </div>
+  <div style="background:var(--orange);padding:80px 40px;text-align:center;">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:white;letter-spacing:0.04em;margin-bottom:16px;">READY TO GET STARTED?</h2>
+    <p style="color:rgba(255,255,255,0.8);font-size:16px;margin-bottom:32px;">Join thousands of businesses who trust Portwest for their safety workwear needs.</p>
+    <button class="btn-secondary" style="color:white;border-color:rgba(255,255,255,0.5);" onclick="navigate('contact')">Contact Our Team</button>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div class="page" id="page-contact">
+  <div class="page-header"><div class="page-header-inner"><div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span style="color:white">Contact</span></div><h1>Contact Us</h1><p>We'd love to hear from you</p></div></div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <p>Whether you have questions about our products, need help with an order, or want to discuss custom solutions — our team is here to help.</p>
+      <div class="contact-cards">
+        <div class="contact-card"><div class="contact-card-icon">📍</div><div><div class="contact-card-title">US Headquarters</div><div class="contact-card-val">Portwest LLC, 4300 Beltway Place,<br>Arlington, TX 76018</div></div></div>
+        <div class="contact-card"><div class="contact-card-icon">📞</div><div><div class="contact-card-title">Phone</div><div class="contact-card-val"><a href="tel:+18172520000">+1 (817) 252-0000</a></div></div></div>
+        <div class="contact-card"><div class="contact-card-icon">📧</div><div><div class="contact-card-title">Email</div><div class="contact-card-val"><a href="mailto:us@portwest.com">us@portwest.com</a></div></div></div>
+        <div class="contact-card"><div class="contact-card-icon">⏰</div><div><div class="contact-card-title">Business Hours</div><div class="contact-card-val">Mon–Fri: 8:00 AM – 5:00 PM CST<br>Sat–Sun: Closed</div></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send a Message</h3>
+      <div class="form-row" style="margin-bottom:16px;"><div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Company</label><input type="text" placeholder="Company Inc."></div>
+      <div class="form-group" style="margin-bottom:16px;"><label>Subject</label><select class="form-select"><option>General Inquiry</option><option>Product Question</option><option>Order Support</option><option>Trade Account</option><option>Custom Order</option><option>Drop Shipping</option></select></div>
+      <div class="form-group" style="margin-bottom:24px;"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+      <button class="btn-submit" onclick="submitContact()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CATALOG PAGE ==================== -->
+<div class="page" id="page-catalog">
+  <div style="background:var(--dark);padding:80px 40px;text-align:center;">
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--orange);text-transform:uppercase;margin-bottom:16px;">Digital Resources</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:white;letter-spacing:0.04em;margin-bottom:16px;">Online Catalog</h1>
+    <p style="color:#888;font-size:16px;max-width:500px;margin:0 auto;">Browse our complete product range in digital format. Download for offline reference.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading US Catalog...')"><div class="catalog-img">📚</div><div class="catalog-info"><h3>US Main Catalog 2025</h3><p>Complete range of workwear, PPE, footwear, and gloves available in the US market.</p><div class="catalog-pages">📄 428 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading FR Catalog...')"><div class="catalog-img" style="background:linear-gradient(135deg,#2d0a0a,#6b1010);">🔥</div><div class="catalog-info"><h3>Flame Resistant Catalog</h3><p>Specialized catalog for FR and arc flash protection clothing, IFR range and accessories.</p><div class="catalog-pages">📄 86 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading Hi-Vis Catalog...')"><div class="catalog-img" style="background:linear-gradient(135deg,#1a1a00,#4a4a00);">🦺</div><div class="catalog-info"><h3>Hi-Visibility Catalog</h3><p>Full range of ANSI/ISEA 107 compliant high visibility clothing for road and construction.</p><div class="catalog-pages">📄 64 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading Footwear Catalog...')"><div class="catalog-img" style="background:linear-gradient(135deg,#0a1a2d,#1a3a5f);">👟</div><div class="catalog-info"><h3>BASE Footwear Catalog</h3><p>Safety footwear from our BASE collection including Fortrex, i4, and Kaptiv ranges.</p><div class="catalog-pages">📄 52 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading Gloves Catalog...')"><div class="catalog-img" style="background:linear-gradient(135deg,#0d1a0a,#1a4a1a);">🧤</div><div class="catalog-info"><h3>Hand Protection Catalog</h3><p>Comprehensive glove range for cut, chemical, cold, impact, and general handling protection.</p><div class="catalog-pages">📄 74 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+    <div class="catalog-card fade-in" onclick="showToast('📥 Downloading PPE Catalog...')"><div class="catalog-img" style="background:linear-gradient(135deg,#10001a,#3a005a);">⛑️</div><div class="catalog-info"><h3>PPE Catalog</h3><p>Eye, head, hearing, and respiratory protection. Complete safety equipment for all industries.</p><div class="catalog-pages">📄 48 pages</div><button class="download-btn">⬇ Download PDF</button></div></div>
+  </div>
+</div>
+
+<!-- ==================== SIZING PAGE ==================== -->
+<div class="page" id="page-sizing">
+  <div class="page-header"><div class="page-header-inner"><div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span style="color:white">Sizing Guide</span></div><h1>Size Guide</h1><p>Find your perfect fit with our comprehensive sizing charts</p></div></div>
+  <div class="sizing-layout">
+    <p style="color:#666;margin-bottom:28px;font-size:14px;line-height:1.7;">For the best fit, measure yourself and compare to our charts below. Measurements are in inches unless otherwise noted. When between sizes, we recommend sizing up for a more comfortable fit.</p>
+    <div class="sizing-tabs">
+      <button class="sizing-tab active" onclick="setSizingTab(this,'clothing')">Clothing</button>
+      <button class="sizing-tab" onclick="setSizingTab(this,'footwear')">Footwear</button>
+      <button class="sizing-tab" onclick="setSizingTab(this,'gloves')">Gloves</button>
+    </div>
+    <div id="sizing-content">
+      <table class="size-table">
+        <thead><tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Hip (in)</th><th>Height (in)</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>32–34</td><td>26–28</td><td>34–36</td><td>64–66</td></tr>
+          <tr><td>S</td><td>35–37</td><td>29–31</td><td>37–39</td><td>66–68</td></tr>
+          <tr><td>M</td><td>38–40</td><td>32–34</td><td>40–42</td><td>68–70</td></tr>
+          <tr><td>L</td><td>41–43</td><td>35–37</td><td>43–45</td><td>70–72</td></tr>
+          <tr><td>XL</td><td>44–46</td><td>38–40</td><td>46–48</td><td>72–74</td></tr>
+          <tr><td>2XL</td><td>47–49</td><td>41–43</td><td>49–51</td><td>72–74</td></tr>
+          <tr><td>3XL</td><td>50–52</td><td>44–46</td><td>52–54</td><td>72–74</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:#888;margin-top:16px;">💡 Tip: For flame resistant garments, we recommend ordering one size larger than normal for comfort when worn over other clothing.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 404 PAGE ==================== -->
+<div class="page" id="page-404">
+  <div style="text-align:center;padding:120px 40px;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:140px;color:var(--border);line-height:1;">404</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:0.04em;margin-bottom:16px;">Page Not Found</h2>
+    <p style="color:#888;margin-bottom:32px;">The page you're looking for doesn't exist or has been moved.</p>
+    <button class="btn-primary" onclick="navigate('home')">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo" onclick="navigate('home')" style="cursor:pointer;color:white;">PORT<span>WEST</span></span>
+      <p>Global leader in safety workwear and PPE since 1937. Trusted by industries in 130+ countries worldwide.</p>
+      <div class="social-links">
+        <a class="social-link" onclick="showToast('Opening LinkedIn...')">💼</a>
+        <a class="social-link" onclick="showToast('Opening YouTube...')">▶</a>
+        <a class="social-link" onclick="showToast('Opening Facebook...')">f</a>
+        <a class="social-link" onclick="showToast('Opening Instagram...')">📷</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a onclick="navigate('about')">About Us</a></li>
+        <li><a onclick="showToast('Opening Careers page...')">Careers</a></li>
+        <li><a onclick="showToast('Opening Awards page...')">Awards</a></li>
+        <li><a onclick="showToast('Opening Portwest Planet...')">Portwest Planet</a></li>
+        <li><a onclick="showToast('Opening Partners page...')">Strategic Partners</a></li>
+        <li><a onclick="showToast('Opening YouTube...')">Videos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a onclick="navigate('catalog')">Online Catalog</a></li>
+        <li><a onclick="navigate('sizing')">Sizing Guide</a></li>
+        <li><a onclick="showToast('Opening Declarations...')">Declarations</a></li>
+        <li><a onclick="showToast('Opening Collections...')">Collections</a></li>
+        <li><a onclick="navigate('contact')">Custom Express</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a onclick="navigate('contact')">Contact Us</a></li>
+        <li><a onclick="showToast('Opening Drop Shipping info...')">Drop Shipping</a></li>
+        <li><a onclick="showToast('Opening Track Order...')">Track Order</a></li>
+        <li><a onclick="showToast('Opening Returns Policy...')">Returns Policy</a></li>
+        <li><a onclick="navigate('login')">Trade Account</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Portwest LLC. © 2020–2026 All Rights Reserved</span>
+    <div class="footer-bottom-links">
+      <a onclick="showToast('Opening Privacy Statement...')">Privacy Statement</a>
+      <a onclick="showToast('Opening Terms...')">Terms & Conditions</a>
+      <a onclick="showToast('Opening Cookie Policy...')">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== STATE =====
+let cart = [];
+let currentProduct = null;
+let selectedQty = 1;
+let selectedSize = 'M';
+let selectedColor = null;
+
+// ===== PRODUCTS DATA =====
+const allProducts = [
+  { id:1, code:'FR-JAC-001', name:'FR Bomber Jacket', desc:'Arc flash rated jacket, NFPA 70E compliant, multiple pockets', price:89.99, oldPrice:null, emoji:'🧥', badge:'badge-fr', badgeText:'FR', colors:['#F05A1A','#1e3a5f','#111'], cat:'flame-resistant' },
+  { id:2, code:'HV-VES-012', name:'Hi-Vis Safety Vest', desc:'ANSI Class 2 compliant high visibility vest with reflective tape', price:24.99, oldPrice:34.99, emoji:'🦺', badge:'badge-sale', badgeText:'SALE', colors:['#fbbf24','#F05A1A'], cat:'high-visibility' },
+  { id:3, code:'WW-PNT-034', name:'Work Trousers', desc:'Heavy duty work trousers with multiple cargo pockets, knee pad pockets', price:54.99, oldPrice:null, emoji:'👖', badge:'badge-new', badgeText:'NEW', colors:['#111','#1e3a5f','#2d5a27'], cat:'workwear' },
+  { id:4, code:'FW-BOT-078', name:'Safety Boot S3 SRC', desc:'Steel toe cap, steel midsole, waterproof leather upper, antislip', price:119.99, oldPrice:null, emoji:'🥾', badge:null, badgeText:'', colors:['#111','#4a3000'], cat:'footwear' },
+  { id:5, code:'GL-CUT-023', name:'Cut Resistant Gloves A6', desc:'Level A6 cut resistance, ANSI/ISEA 105-2016, touchscreen compatible', price:18.99, oldPrice:24.99, emoji:'🧤', badge:'badge-sale', badgeText:'SALE', colors:['#111','#2d5a27','#F05A1A'], cat:'gloves' },
+  { id:6, code:'PPE-HEL-001', name:'Safety Helmet Type II', desc:'ANSI Z89.1-2014 compliant, 6-point suspension, vented design', price:34.99, oldPrice:null, emoji:'⛑️', badge:'badge-new', badgeText:'NEW', colors:['#fbbf24','#dc2626','#111','#3b82f6'], cat:'ppe' },
+  { id:7, code:'FR-CVR-015', name:'FR Coverall', desc:'Full body flame resistant coverall, NFPA 2112 certified, zip front', price:74.99, oldPrice:null, emoji:'👔', badge:'badge-fr', badgeText:'FR', colors:['#F05A1A','#1e3a5f','#111'], cat:'flame-resistant' },
+  { id:8, code:'HV-JKT-008', name:'Hi-Vis Rain Jacket', desc:'Waterproof high visibility jacket, ANSI Class 3, sealed seams', price:89.99, oldPrice:null, emoji:'🧥', badge:'badge-new', badgeText:'NEW', colors:['#fbbf24','#F05A1A'], cat:'high-visibility' },
+  { id:9, code:'WW-PLO-044', name:'Polo Shirt', desc:'Classic work polo with moisture wicking fabric, reinforced collar', price:29.99, oldPrice:null, emoji:'👕', badge:null, badgeText:'', colors:['#111','#1e3a5f','#dc2626','#2d5a27'], cat:'workwear' },
+  { id:10, code:'FW-TRN-022', name:'Safety Trainer S1P', desc:'Lightweight composite toe trainer, anti-static, ESD safe', price:84.99, oldPrice:99.99, emoji:'👟', badge:'badge-sale', badgeText:'SALE', colors:['#111','#3b82f6'], cat:'footwear' },
+  { id:11, code:'GL-IMP-067', name:'Impact Resistant Gloves', desc:'TPR impact protection, cut A4 resistant, oil grip palm coating', price:28.99, oldPrice:null, emoji:'🥊', badge:'badge-new', badgeText:'NEW', colors:['#111','#F05A1A'], cat:'gloves' },
+  { id:12, code:'PPE-SPC-003', name:'Safety Spectacles', desc:'UV400 protection, anti-scratch, anti-fog coating, EN166 certified', price:12.99, oldPrice:null, emoji:'🥽', badge:null, badgeText:'', colors:['#111','#3b82f6','#dc2626'], cat:'ppe' },
+];
+
+const categoryNames = {
+  all: 'All Products',
+  'flame-resistant': 'Flame Resistant Clothing',
+  'high-visibility': 'High Visibility Clothing',
+  workwear: 'Workwear',
+  footwear: 'Footwear',
+  gloves: 'Hand Protection',
+  ppe: 'PPE & Safety Equipment',
+  new: 'New Products',
+  clothing: 'Clothing',
+};
+
+// ===== NAVIGATION =====
+function navigate(page, sub) {
+  closeMobileNav();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  window.scrollTo(0, 0);
+
+  if (page === 'products') {
+    showProductsPage(sub || 'all');
+  } else if (page === 'detail') {
+    showDetailPage(sub);
+  } else if (page === 'cart') {
+    showCartPage();
+    document.getElementById('page-cart').classList.add('active');
+  } else if (page === 'checkout') {
+    showCheckoutPage();
+    document.getElementById('page-checkout').classList.add('active');
+  } else if (page === 'confirmed') {
+    document.getElementById('order-num').textContent = Math.floor(Math.random()*90000)+10000;
+    document.getElementById('page-confirmed').classList.add('active');
+    cart = []; updateCartCount();
+  } else {
+    const el = document.getElementById('page-' + page);
+    if (el) { el.classList.add('active'); }
+    else { document.getElementById('page-404').classList.add('active'); }
+  }
+
+  // Trigger fade-ins
+  setTimeout(() => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }, 100);
+}
+
+// ===== PRODUCTS PAGE =====
+function showProductsPage(cat) {
+  document.getElementById('page-products').classList.add('active');
+  const catName = categoryNames[cat] || 'Products';
+  document.getElementById('products-title').textContent = catName;
+  document.getElementById('breadtitle').textContent = catName;
+  document.getElementById('breadcat').textContent = 'Products';
+
+  let filtered = cat === 'all' || !cat
+    ? allProducts
+    : cat === 'new'
+    ? allProducts.filter(p => p.badge === 'badge-new')
+    : allProducts.filter(p => p.cat === cat);
+
+  if (filtered.length === 0) filtered = allProducts;
+
+  document.getElementById('products-count').textContent = `Showing ${filtered.length} of ${filtered.length} products`;
+  renderProducts(filtered);
+}
+
+function renderProducts(products) {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" onclick="navigate('detail', ${p.id})">
+      ${p.badge ? `<div class="product-badge ${p.badge}">${p.badgeText}</div>` : ''}
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-code">${p.code}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-colors">${p.colors.map(c => `<div class="p-swatch" style="background:${c}"></div>`).join('')}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.oldPrice ? `<span class="old">$${p.oldPrice}</span>` : ''}$${p.price.toFixed(2)}</div>
+          <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function applyFilter() { showToast('🔍 Filters applied!'); }
+function clearFilters() {
+  document.querySelectorAll('.filter-option input').forEach(i => i.checked = false);
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  showToast('Filters cleared!');
+}
+
+// ===== DETAIL PAGE =====
+function showDetailPage(productId) {
+  const product = allProducts.find(p => p.id == productId) || allProducts[0];
+  currentProduct = product;
+  selectedQty = 1;
+  selectedSize = 'M';
+  selectedColor = null;
+
+  document.getElementById('page-detail').classList.add('active');
+  document.getElementById('detail-breadcrumb').textContent = product.name;
+  document.getElementById('detail-code').textContent = product.code;
+  document.getElementById('detail-name').textContent = product.name;
+  document.getElementById('detail-price').textContent = '$' + product.price.toFixed(2);
+  document.getElementById('detail-desc').textContent = product.desc + '. Available in multiple colors and sizes. Same day shipping available for orders placed before 2PM CST.';
+  document.getElementById('detail-main-img').textContent = product.emoji;
+  document.getElementById('qty-val').textContent = '1';
+  document.getElementById('detail-total').textContent = '$' + product.price.toFixed(2);
+  document.getElementById('selected-color').textContent = '— Select';
+  document.getElementById('selected-size').textContent = 'M';
+
+  // Reset thumbs
+  document.querySelectorAll('.thumb').forEach((t,i) => {
+    t.textContent = [product.emoji,'📸','🏷️','📐'][i];
+    t.classList.toggle('active', i === 0);
+  });
+  // Reset sizes
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.size-btn:not(.unavailable)').classList.add('active');
+
+  // Update color swatches
+  const colorOptions = document.querySelectorAll('.color-option');
+  colorOptions.forEach((el, i) => {
+    el.style.display = i < product.colors.length ? 'block' : 'none';
+    if (i < product.colors.length) el.style.background = product.colors[i];
+    el.classList.remove('active');
+  });
+}
+
+function selectThumb(el, emoji) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('detail-main-img').textContent = emoji;
+}
+
+function selectSize(el, size) {
+  document.querySelectorAll('.size-btn:not(.unavailable)').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  selectedSize = size;
+  document.getElementById('selected-size').textContent = size;
+}
+
+function selectColor(el, color) {
+  document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedColor = color;
+  document.getElementById('selected-color').textContent = color;
+}
+
+function changeQty(delta) {
+  selectedQty = Math.max(1, Math.min(99, selectedQty + delta));
+  document.getElementById('qty-val').textContent = selectedQty;
+  if (currentProduct) {
+    document.getElementById('detail-total').textContent = '$' + (currentProduct.price * selectedQty).toFixed(2);
+  }
+}
+
+function addDetailToCart() {
+  if (!currentProduct) return;
+  if (!selectedColor) { showToast('⚠️ Please select a color first!'); return; }
+  addToCart(currentProduct.id, selectedQty, selectedSize, selectedColor);
+}
+
+// ===== CART =====
+function addToCart(productId, qty = 1, size = 'M', color = null) {
+  const product = allProducts.find(p => p.id == productId);
+  if (!product) return;
+  const existing = cart.find(i => i.id === productId && i.size === size);
+  if (existing) { existing.qty += qty; }
+  else { cart.push({ ...product, qty, size, color: color || 'Default' }); }
+  updateCartCount();
+  showToast(`🛒 ${product.name} added to cart!`);
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = total;
+  countEl.style.display = total > 0 ? 'flex' : 'none';
+  document.getElementById('cartLabel').textContent = total > 0 ? `(${total})` : 'Cart';
+}
+
+function showCartPage() {
+  const container = document.getElementById('cart-items-container');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛒</div><h3>Your Cart is Empty</h3><p>Add some products to get started</p><button class="btn-primary" onclick="navigate('products','all')">Shop Products</button></div>`;
+    updateCartTotals(0);
+    return;
+  }
+  container.innerHTML = cart.map((item, idx) => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-code">${item.code}</div>
+        <div class="cart-item-meta">Size: ${item.size} &nbsp;|&nbsp; Color: ${item.color}</div>
+      </div>
+      <div class="cart-item-actions">
+        <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+        <div class="cart-qty-control">
+          <button class="cart-qty-btn" onclick="updateCartQty(${idx}, -1)">−</button>
+          <span class="cart-qty-val">${item.qty}</span>
+          <button class="cart-qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${idx})">Remove</button>
+      </div>
+    </div>
+  `).join('');
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  updateCartTotals(subtotal);
+}
+
+function updateCartTotals(subtotal) {
+  const tax = subtotal * 0.08;
+  document.getElementById('cart-subtotal').textContent = '$' + subtotal.toFixed(2);
+  document.getElementById('cart-tax').textContent = '$' + tax.toFixed(2);
+  document.getElementById('cart-total').textContent = '$' + (subtotal + tax).toFixed(2);
+}
+
+function updateCartQty(idx, delta) {
+  cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+  updateCartCount();
+  showCartPage();
+}
+
+function removeFromCart(idx) {
+  const name = cart[idx].name;
+  cart.splice(idx, 1);
+  updateCartCount();
+  showCartPage();
+  showToast(`Removed ${name} from cart`);
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoCode').value.toUpperCase();
+  if (code === 'SAVE10') showToast('🎉 10% discount applied!');
+  else if (code === 'PORTWEST') showToast('🎉 15% trade discount applied!');
+  else showToast('❌ Invalid promo code');
+}
+
+function showCheckoutPage() {
+  const items = document.getElementById('checkout-items');
+  items.innerHTML = cart.map(i => `
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;">
+      <span>${i.emoji} ${i.name} ×${i.qty}</span>
+      <span style="font-family:'DM Mono',monospace;">$${(i.price*i.qty).toFixed(2)}</span>
+    </div>
+  `).join('');
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const tax = subtotal * 0.08;
+  document.getElementById('checkout-subtotal').textContent = '$' + subtotal.toFixed(2);
+  document.getElementById('checkout-tax').textContent = '$' + tax.toFixed(2);
+  document.getElementById('checkout-total').textContent = '$' + (subtotal + tax).toFixed(2);
+}
+
+function placeOrder() { navigate('confirmed'); }
+
+// ===== LOGIN =====
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  if ((email === 'demo@portwest.com' && pass === 'demo123') || (email && pass)) {
+    showToast('✅ Welcome back! Logging in...');
+    setTimeout(() => navigate('home'), 1000);
+  } else {
+    showToast('❌ Please enter your credentials');
+  }
+}
+
+function doRegister() {
+  showToast('✅ Application submitted! We\'ll be in touch within 1–2 business days.');
+  setTimeout(() => navigate('home'), 2000);
+}
+
+// ===== CONTACT =====
+function submitContact() {
+  showToast('✅ Message sent! We\'ll respond within 1 business day.');
+}
+
+// ===== SEARCH =====
+function openSearch() { document.getElementById('searchOverlay').classList.add('open'); document.getElementById('searchInput').focus(); }
+function closeSearch(e) { if (!e || e.target === document.getElementById('searchOverlay')) document.getElementById('searchOverlay').classList.remove('open'); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) { document.getElementById('searchOverlay').classList.remove('open'); navigate('products','all'); showToast(`🔍 Showing results for "${q}"`); }
+}
+function searchFor(q) {
+  document.getElementById('searchInput').value = q;
+  doSearch();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); if (e.key === 'Enter' && document.getElementById('searchOverlay').classList.contains('open')) doSearch(); });
+
+// ===== MOBILE NAV =====
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ===== SIZING TABS =====
+function setSizingTab(btn, type) {
+  document.querySelectorAll('.sizing-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const tables = {
+    clothing: `<table class="size-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Hip (in)</th><th>Height (in)</th></tr></thead><tbody><tr><td>XS</td><td>32–34</td><td>26–28</td><td>34–36</td><td>64–66</td></tr><tr><td>S</td><td>35–37</td><td>29–31</td><td>37–39</td><td>66–68</td></tr><tr><td>M</td><td>38–40</td><td>32–34</td><td>40–42</td><td>68–70</td></tr><tr><td>L</td><td>41–43</td><td>35–37</td><td>43–45</td><td>70–72</td></tr><tr><td>XL</td><td>44–46</td><td>38–40</td><td>46–48</td><td>72–74</td></tr><tr><td>2XL</td><td>47–49</td><td>41–43</td><td>49–51</td><td>72–74</td></tr><tr><td>3XL</td><td>50–52</td><td>44–46</td><td>52–54</td><td>72–74</td></tr></tbody></table><p style="font-size:13px;color:#888;margin-top:16px;">💡 Tip: For flame resistant garments, we recommend sizing up for comfort over other clothing.</p>`,
+    footwear: `<table class="size-table"><thead><tr><th>US Size</th><th>EU Size</th><th>UK Size</th><th>Foot Length (in)</th></tr></thead><tbody><tr><td>6</td><td>39</td><td>5.5</td><td>9.5"</td></tr><tr><td>7</td><td>40</td><td>6.5</td><td>9.75"</td></tr><tr><td>8</td><td>41</td><td>7.5</td><td>10"</td></tr><tr><td>9</td><td>42</td><td>8.5</td><td>10.25"</td></tr><tr><td>10</td><td>43</td><td>9.5</td><td>10.5"</td></tr><tr><td>11</td><td>44</td><td>10.5</td><td>10.75"</td></tr><tr><td>12</td><td>46</td><td>11.5</td><td>11.25"</td></tr><tr><td>13</td><td>47</td><td>12.5</td><td>11.5"</td></tr></tbody></table><p style="font-size:13px;color:#888;margin-top:16px;">💡 Tip: If between sizes, go up a half size. Steel toe boots may require going up a full size.</p>`,
+    gloves: `<table class="size-table"><thead><tr><th>Size</th><th>Hand Circ. (in)</th><th>Hand Length (in)</th></tr></thead><tbody><tr><td>XS</td><td>6.5–7"</td><td>6.5–7"</td></tr><tr><td>S</td><td>7–7.5"</td><td>7–7.5"</td></tr><tr><td>M</td><td>7.5–8"</td><td>7.5–8"</td></tr><tr><td>L</td><td>8–8.5"</td><td>8–8.5"</td></tr><tr><td>XL</td><td>8.5–9"</td><td>8.5–9"</td></tr><tr><td>2XL</td><td>9–9.5"</td><td>9–9.5"</td></tr></tbody></table><p style="font-size:13px;color:#888;margin-top:16px;">💡 Tip: Measure around the widest part of your palm (excluding the thumb) for the most accurate fit.</p>`
+  };
+  document.getElementById('sizing-content').innerHTML = tables[type] || tables.clothing;
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+function observeFadeIns() {
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+observeFadeIns();
+
+// Re-observe on page change (for dynamically shown pages)
+const pageObserver = new MutationObserver(() => observeFadeIns());
+pageObserver.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+</script>
+</body>
+</html>
